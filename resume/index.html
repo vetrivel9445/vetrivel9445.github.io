@@ -155,7 +155,7 @@
       <div class="mono-badge">VK</div>
       <div>
         <div class="h-name">Vetrivel K</div>
-        <div class="h-role">Salesforce Developer — Apex · LWC · Integrations</div>
+        <div class="h-role">Senior Salesforce Developer — Apex · LWC · Flows · Integrations · 3× Certified</div>
       </div>
     </div>
     <div class="h-links">
@@ -172,28 +172,20 @@
     <!-- LEFT column -->
     <section class="full">
       <h2 class="sec">Summary</h2>
-      <p class="summary">Salesforce Developer with <strong>3+ years</strong> building enterprise CRM systems in production. Specialise in clean, bulkified <strong>Apex</strong>, reusable <strong>Lightning Web Components</strong>, and retry-safe <strong>REST/SOAP integrations</strong>. Consistent record of 90%+ test coverage and zero governor-limit violations across every deployment. Comfortable owning a feature from business conversation to release.</p>
+      <p class="summary">Senior Salesforce Developer with <strong>3.5 years</strong> of end-to-end delivery for enterprise clients in energy and heavy-equipment manufacturing. Builds on both sides of the platform: <strong>Apex</strong>, Triggers, <strong>Lightning Web Components</strong> and <strong>REST/SOAP integrations</strong>, plus Flows, Approval Processes, security and data-model design. Delivered a <strong>Sitetracker</strong> managed-package implementation for Prologis and an <strong>Experience Cloud</strong> dealer solution for JCB. Uses AI-assisted development (OpenAI Codex, a custom Codex skill &amp; agent) and Playwright for testing. Promoted to Senior Developer in Jan 2026.</p>
+      <p class="summary" style="margin-top:8px;color:var(--muted);font-size:12.8px;">Notice period: 90 days (negotiable) &nbsp;·&nbsp; Open to: Chennai (on-site / hybrid) or remote</p>
     </section>
 
     <section>
       <h2 class="sec">Experience</h2>
       <div class="job">
-        <div class="job-top"><span class="job-title">Salesforce Developer</span><span class="job-when">Nov 2022 — Present</span></div>
-        <div class="job-co">Minuscule Technologies Pvt Ltd · Chennai</div>
+        <div class="job-top"><span class="job-title">Senior Salesforce Developer</span><span class="job-when">Jan 2026 — Present</span></div>
+        <div class="job-co">Minuscule Technologies Pvt Ltd · Chennai &nbsp;·&nbsp; Salesforce Developer, Jul 2023 – Dec 2025</div>
         <ul>
-          <li>Architected Apex classes, triggers and batch jobs automating business-critical processes — zero governor-limit violations across every production deployment.</li>
-          <li>Built a reusable LWC component library for Lightning App pages and Experience Cloud portals, cutting UI delivery time by ~30%.</li>
-          <li>Designed end-to-end automation with Screen, Record-Triggered and Scheduled Flows plus Approval Processes.</li>
-          <li>Integrated external systems via REST/SOAP, Named Credentials and Platform Events — every pipeline idempotent and retry-safe.</li>
-          <li>Maintained 90%+ Apex test coverage; managed releases through Git branching and change sets.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-top"><span class="job-title">Salesforce Developer Trainee</span><span class="job-when">2022 · 3 mo</span></div>
-        <div class="job-co">AJ Skills Academy · Chennai</div>
-        <ul>
-          <li>Intensive Lightning development training — platform fundamentals, Apex and LWC.</li>
-          <li>Earned Platform Administrator and Platform Developer I certifications during the program.</li>
+          <li><strong>Prologis — Solar Energy Installation Projects</strong> (Sitetracker, Sales Cloud): implemented the Sitetracker managed package to run solar installation projects across several delivery models; built stage-based project templates so each installation type follows its own workflow, and designed a custom stage-wise approval engine in Apex so every project stage is reviewed before moving forward.</li>
+          <li><strong>JCB — Dealer Process &amp; Field-Visit Tracking</strong> (Experience Cloud): enhanced JCB's dealer portal and built a customer visit-tracking solution that captures dealer field visits in Salesforce, with custom <strong>Leaflet</strong> and Salesforce Maps views rendering Trip Summaries and Customer Visit maps.</li>
+          <li><strong>Telcowin, Malaysia</strong> (Service Cloud): built an integration between Salesforce and an external system and migrated ~1.5 million email records with attachments via Data Loader, with field mapping and validation; delivered proofs of concept for end clients.</li>
+          <li><strong>AI-assisted delivery &amp; test automation</strong>: develop Apex, LWC and Flow solutions with OpenAI Codex, built a custom Codex skill and development agent for Salesforce, and test with Playwright.</li>
         </ul>
       </div>
 
@@ -204,11 +196,15 @@
       </div>
       <div class="proj">
         <div class="proj-name"><a href="https://github.com/vetrivel9445/sf-custom-approval-engine" target="_blank" rel="noopener">Custom Approval Engine</a></div>
-        <div class="proj-desc">Multi-step approval engine with email + bell notifications per step, configurable document gates, and recall/resubmit — beyond native approval limits.</div>
+        <div class="proj-desc">Configurable multi-step approval engine in Apex, based on patterns used in client work — per-step notifications, document gates, and recall/resubmit beyond native approval limits.</div>
       </div>
       <div class="proj">
-        <div class="proj-name"><a href="https://github.com/vetrivel9445/sf-reusable-lwc-components" target="_blank" rel="noopener">Reusable LWC Components</a></div>
-        <div class="proj-desc">Dependency-free, documented Lightning Web Components packaged for reuse across App pages and Experience Cloud.</div>
+        <div class="proj-name"><a href="https://github.com/vetrivel9445/sf-apex-trigger-framework" target="_blank" rel="noopener">Apex Trigger Framework</a></div>
+        <div class="proj-desc">One trigger per object, handler classes, and recursion control — a clean, testable foundation for bulk-safe trigger logic.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">LWC DataTable with Inline Picklist</div>
+        <div class="proj-desc">Reusable data table that updates records in real time using <code>@wire</code>, custom events and reactive properties.</div>
       </div>
     </section>
 
@@ -218,22 +214,37 @@
       <div class="skill-group">
         <h4>Development</h4>
         <div class="chips">
-          <span class="chip">Apex</span><span class="chip">LWC</span><span class="chip">SOQL / SOSL</span>
-          <span class="chip">Triggers</span><span class="chip">Batch / Queueable</span><span class="chip">Aura</span>
+          <span class="chip">Apex</span><span class="chip">Triggers</span><span class="chip">Trigger Framework</span>
+          <span class="chip">Batch / Queueable / Schedulable</span><span class="chip">SOQL / SOSL</span>
+          <span class="chip">LWC</span><span class="chip">Aura</span><span class="chip">JavaScript (ES6)</span><span class="chip">Leaflet.js</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Automation &amp; Clouds</h4>
+        <h4>Integration</h4>
         <div class="chips">
-          <span class="chip">Flows</span><span class="chip">Approval Processes</span><span class="chip">Sales Cloud</span>
-          <span class="chip">Service Cloud</span><span class="chip">Experience Cloud</span>
+          <span class="chip">REST / SOAP APIs</span><span class="chip">Apex Callouts</span>
+          <span class="chip">Named Credentials</span><span class="chip">Connected Apps</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Integration &amp; Tooling</h4>
+        <h4>Automation &amp; Admin</h4>
         <div class="chips">
-          <span class="chip">REST / SOAP</span><span class="chip">Named Credentials</span><span class="chip">Platform Events</span>
-          <span class="chip">Git</span><span class="chip">Change Sets</span><span class="chip">JavaScript</span>
+          <span class="chip">Record-Triggered / Screen / Scheduled Flows</span><span class="chip">Approval Processes</span>
+          <span class="chip">Validation Rules</span><span class="chip">Permission Sets &amp; Sharing</span><span class="chip">Reports &amp; Dashboards</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Clouds &amp; Packages</h4>
+        <div class="chips">
+          <span class="chip">Sales Cloud</span><span class="chip">Service Cloud</span><span class="chip">Experience Cloud</span>
+          <span class="chip">Salesforce Maps</span><span class="chip">CRM Analytics</span><span class="chip">Sitetracker</span><span class="chip">Agentforce</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Data, DevOps &amp; AI</h4>
+        <div class="chips">
+          <span class="chip">Data Loader</span><span class="chip">SFDX</span><span class="chip">Git / GitHub</span><span class="chip">Change Sets</span>
+          <span class="chip">OpenAI Codex</span><span class="chip">Custom Codex Agent</span><span class="chip">Playwright</span>
         </div>
       </div>
 
@@ -247,6 +258,10 @@
         <div><div class="cn">Platform Administrator</div><div class="cm">Dec 2022 · ID 2805329</div></div>
       </div>
       <div class="cert">
+        <div class="ci">🤖</div>
+        <div><div class="cn">Agentforce Specialist</div><div class="cm">Jan 2025</div></div>
+      </div>
+      <div class="cert">
         <div class="ci">🎖️</div>
         <div><div class="cn">Trailhead Ranger</div><div class="cm">90,775 pts · 114 badges</div></div>
       </div>
@@ -256,16 +271,32 @@
     <section class="full">
       <h2 class="sec">By the Numbers</h2>
       <div class="stat-band">
-        <div class="stat"><div class="n">3+</div><div class="l">Years in prod</div></div>
-        <div class="stat"><div class="n">90%+</div><div class="l">Test coverage</div></div>
-        <div class="stat"><div class="n">0</div><div class="l">Gov. limit hits</div></div>
+        <div class="stat"><div class="n">3.5</div><div class="l">Years in prod</div></div>
+        <div class="stat"><div class="n">3×</div><div class="l">SF certified</div></div>
+        <div class="stat"><div class="n">1.5M</div><div class="l">Records migrated</div></div>
         <div class="stat"><div class="n">114</div><div class="l">Trailhead badges</div></div>
+      </div>
+    </section>
+
+    <!-- Education + Languages -->
+    <section class="full">
+      <h2 class="sec">Education &amp; Languages</h2>
+      <div class="proj">
+        <div class="proj-name">B.E., Medical Electronics Engineering</div>
+        <div class="proj-desc">Sengunthar College of Engineering · 2017</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">Salesforce Admin &amp; Developer Training</div>
+        <div class="proj-desc">AJ Skills Academy · 2022</div>
+      </div>
+      <div class="chips" style="margin-top:4px;">
+        <span class="chip">Tamil — native</span><span class="chip">English — professional</span>
       </div>
     </section>
   </div>
 </article>
 
-<p class="foot">Tip: click <strong>Download PDF</strong> and choose “Save as PDF” for an A4 copy. &nbsp;·&nbsp; Last updated July 2026.</p>
+<p class="foot">Tip: click <strong>Download PDF</strong> and choose “Save as PDF” for an A4 copy. &nbsp;·&nbsp; Last updated December 2026.</p>
 
 </body>
 </html>
