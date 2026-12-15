@@ -3479,7 +3479,7 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
   const DIVE_A=0.045, DIVE_B=0.16;    // scroll range over which it leaps in
   const smooth01=(x)=>{ x=clamp(x,0,1); return x*x*(3-2*x); };
 
-  const clock=new THREE.Clock(); let elapsed=0, lastSp=sp;
+  const clock=new THREE.Clock(); let elapsed=0, lastSp=sp, energy=0;
   function animate(){
     const dt=Math.min(clock.getDelta(),0.05); elapsed+=dt; const t=elapsed;
     const dSp=Math.abs(sp-lastSp); lastSp=sp;
@@ -3487,8 +3487,19 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
     const thrust = 0.45 + Math.min(dSp*90, 1.05);   // jets flare when you scroll (capped)
 
     if(modelReady){
-      play(sceneClip(sp));            // swap the clip when you enter a new section
-      if(mixer) mixer.update(dt);     // natural playback speed
+      // scroll energy: the figure reacts to how fast you move through the page
+      const target = Math.min(dSp*55, 1) + (dragging?0.22:0);
+      energy += (target - energy) * (target>energy ? 0.35 : 0.05);
+      // still → idle/gesture · scrolling → walk · scrolling fast → run
+      let clip;
+      if(energy > 0.12){
+        clip = energy > 0.45 ? pick(['Running','Run','Walking','Walk','Idle'])
+                             : pick(['Walking','Walk','Running','Run','Idle']);
+      } else {
+        clip = sceneClip(sp);         // section-intent gesture when at rest (gesture-capable models)
+      }
+      play(clip, 0.3);
+      if(mixer){ mixer.timeScale = 0.85 + energy*2.1; mixer.update(dt); }  // playback speeds up as you scroll
     }
     else {
       // flying idle: head tracks cursor, arms/legs sway, thrusters flicker
@@ -3558,11 +3569,12 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
         const cr=labGroup._mach._core; const cp=0.85+Math.abs(Math.sin(t*2.2))*0.5; cr.scale.setScalar(cp); cr.material.opacity=0.4+Math.abs(Math.sin(t*2.2))*0.4;
         labGroup.rotation.y += (mx*0.12 - labGroup.rotation.y)*0.03;
       }
-      // emote sprites: rise from the pod, sway, fade in then out, then recycle
-      emotes.forEach(sp=>{ sp._t += dt*sp._spd;
+      // emote sprites: rise from the pod — livelier (faster + brighter) as you interact
+      const emoteBoost = 1 + energy*1.1 + (dragging?0.5:0);
+      emotes.forEach(sp=>{ sp._t += dt*sp._spd*emoteBoost;
         if(sp._t>3.2){ sp._t=-Math.random()*0.6; sp._x=(Math.random()-0.5)*2.4; sp._sw=Math.random()*6.28; }
         const p=sp._t; const vis=p>0?Math.min(p*1.6,1)*Math.max(0,1-(p-1.8)/1.4):0;
-        sp.material.opacity=Math.max(0,vis)*0.92;
+        sp.material.opacity=Math.max(0,vis)*Math.min(0.92*emoteBoost,1);
         sp.position.set(sp._x + Math.sin(p*2+sp._sw)*0.35, -1.6 + p*1.35, 0.4);
         sp.scale.setScalar(0.42+Math.min(p,1)*0.2);
       });
