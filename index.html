@@ -2031,6 +2031,15 @@ html[data-skin="aurora"] .aurora-bg{
   .client-chip small{font-family:var(--f-mono);font-weight:500;font-size:9.5px;letter-spacing:.12em;
     color:var(--muted);text-transform:uppercase;}
   @media(max-width:560px){ .client-chip{flex:1 1 100%;align-items:center;text-align:center;} }
+
+  /* Section headers → eyebrow row + display title + subtitle (enterprise structure) */
+  .sec-head{display:block;}
+  .sec-top{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+  .sec-title{display:block;font-family:var(--f-display);font-weight:700;
+    font-size:clamp(28px,4.2vw,42px);line-height:1.05;letter-spacing:-.8px;color:var(--heading);margin:0 0 10px;}
+  .sec-title .acc{background-image:linear-gradient(120deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+  .sec-sub{max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);margin:0;}
 </style>
 
 <!-- ═══════ ENTERPRISE CLIENTS ═══════ -->
@@ -2046,8 +2055,9 @@ html[data-skin="aurora"] .aurora-bg{
 <!-- ═══════ SKILLS ═══════════════════════════════ -->
 <section class="sec-wrap" id="skills">
   <div class="sec-head reveal">
-    <span class="sec-eye">Skills</span>
-    <div class="sec-rule"></div>
+    <div class="sec-top"><span class="sec-eye">Skills</span><div class="sec-rule"></div></div>
+    <h2 class="sec-title">Depth across the <span class="acc">platform</span></h2>
+    <p class="sec-sub">Both sides of Salesforce — Apex and LWC through to Flows, security and integrations — proven in production.</p>
   </div>
 
   <!-- HUD proficiency bars (sci-fi console style) -->
@@ -2158,8 +2168,9 @@ html[data-skin="aurora"] .aurora-bg{
 <!-- ═══════ PROJECTS ══════════════════════════════ -->
 <section class="sec-wrap" id="projects">
   <div class="sec-head reveal">
-    <span class="sec-eye">Projects</span>
-    <div class="sec-rule"></div>
+    <div class="sec-top"><span class="sec-eye">Projects</span><div class="sec-rule"></div></div>
+    <h2 class="sec-title">Selected <span class="acc">work</span></h2>
+    <p class="sec-sub">Shipped products and reusable frameworks — each one deployable, documented and on GitHub.</p>
   </div>
 
   <!-- projects carousel (prev/next slider) -->
@@ -2383,8 +2394,9 @@ catch (e) { await handleError(this, e); }</code></pre>
 <!-- ═══════ EXPERIENCE ════════════════════════════ -->
 <section class="sec-wrap" id="experience">
   <div class="sec-head reveal">
-    <span class="sec-eye">Experience</span>
-    <div class="sec-rule"></div>
+    <div class="sec-top"><span class="sec-eye">Experience</span><div class="sec-rule"></div></div>
+    <h2 class="sec-title">Where I've <span class="acc">delivered</span></h2>
+    <p class="sec-sub">Senior Salesforce Developer at Minuscule Technologies — production work for energy and heavy-equipment clients.</p>
   </div>
   <div class="exp-timeline">
     <div class="exp-item reveal">
@@ -2432,8 +2444,9 @@ catch (e) { await handleError(this, e); }</code></pre>
 <!-- ═══════ CERTIFICATIONS ════════════════════════ -->
 <section class="sec-wrap" id="certifications">
   <div class="sec-head reveal">
-    <span class="sec-eye">Certifications</span>
-    <div class="sec-rule"></div>
+    <div class="sec-top"><span class="sec-eye">Certifications</span><div class="sec-rule"></div></div>
+    <h2 class="sec-title">Certified &amp; <span class="acc">verified</span></h2>
+    <p class="sec-sub">3× Salesforce certified and Trailhead Ranger — credentials you can check, not just claims.</p>
   </div>
   <div class="certs-grid">
     <div class="cert-card tilt reveal reveal-d2">
@@ -2547,8 +2560,9 @@ catch (e) { await handleError(this, e); }</code></pre>
 </style>
 <section class="sec-wrap" id="recognition">
   <div class="sec-head reveal">
-    <span class="sec-eye">Recognition &amp; Proof</span>
-    <div class="sec-rule"></div>
+    <div class="sec-top"><span class="sec-eye">Recognition &amp; Proof</span><div class="sec-rule"></div></div>
+    <h2 class="sec-title">Proof, not <span class="acc">promises</span></h2>
+    <p class="sec-sub">The numbers and signals that back the work — delivery, certifications and community standing.</p>
   </div>
   <!-- Every figure here is publicly verifiable — no invented endorsements. -->
   <div class="proof-grid">
@@ -2597,8 +2611,9 @@ catch (e) { await handleError(this, e); }</code></pre>
 <!-- ═══════ CONTACT ═══════════════════════════════ -->
 <section class="sec-wrap" id="contact">
   <div class="sec-head reveal">
-    <span class="sec-eye">Contact</span>
-    <div class="sec-rule"></div>
+    <div class="sec-top"><span class="sec-eye">Contact</span><div class="sec-rule"></div></div>
+    <h2 class="sec-title">Let's build <span class="acc">something</span></h2>
+    <p class="sec-sub">Open to Salesforce roles in Chennai or remote. Drop a line and I'll reply within a day.</p>
   </div>
   <!-- working contact form (composes an email — no backend needed) -->
   <style>
