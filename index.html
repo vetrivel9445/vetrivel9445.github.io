@@ -2040,6 +2040,45 @@ html[data-skin="aurora"] .aurora-bg{
   .sec-title .acc{background-image:linear-gradient(120deg,var(--accent),var(--accent2));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
   .sec-sub{max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);margin:0;}
+
+  /* ══════════ LUX LAYER — premium, high-ticket finishing ══════════ */
+  /* Animated underline that draws itself in under each section title */
+  .sec-title{position:relative;}
+  .sec-title::after{content:"";position:absolute;left:2px;bottom:-6px;height:3px;width:0;border-radius:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 18px color-mix(in srgb,var(--accent) 55%,transparent);
+    transition:width .9s cubic-bezier(.19,1,.22,1);}
+  .reveal.visible .sec-title::after,.sec-head.visible .sec-title::after{width:72px;}
+
+  /* Hero name: slow living-metal shimmer sweeping across the gradient */
+  .hero-name .blue-word{background-size:220% 100%;animation:luxShimmer 7s ease-in-out infinite;}
+  @keyframes luxShimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+  /* Glossy sheen that sweeps across primary buttons on hover */
+  .btn-glow,.btn-resume,.cform-send{position:relative;overflow:hidden;isolation:isolate;}
+  .btn-glow::after,.btn-resume::after,.cform-send::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);
+    transform:translateX(-120%);transition:none;}
+  .btn-glow:hover::after,.btn-resume:hover::after,.cform-send:hover::after{animation:luxSheen .9s cubic-bezier(.19,1,.22,1);}
+  @keyframes luxSheen{to{transform:translateX(120%);}}
+
+  /* Rotating conic-gradient glow ring revealed on card hover — the "expensive" halo */
+  .proj-card,.cert-card,.metric-cell,.cform,.client-chip,.proof-card{position:relative;}
+  .proj-card::before,.cert-card::before,.cform::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:0;
+    padding:1px;background:conic-gradient(from var(--luxA,0deg),transparent 0deg,color-mix(in srgb,var(--accent) 85%,transparent) 70deg,color-mix(in srgb,var(--accent2) 85%,transparent) 140deg,transparent 210deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .5s ease;pointer-events:none;}
+  .proj-card:hover::before,.cert-card:hover::before,.cform:focus-within::before{opacity:1;animation:luxSpin 4s linear infinite;}
+  @keyframes luxSpin{to{--luxA:360deg;}}
+  @property --luxA{syntax:'<angle>';inherits:false;initial-value:0deg;}
+
+  /* Keep card contents above the ring */
+  .proj-card>*,.cert-card>*,.cform>*{position:relative;z-index:1;}
+
+  @media(prefers-reduced-motion:reduce){
+    .hero-name .blue-word{animation:none;}
+    .proj-card:hover::before,.cert-card:hover::before,.cform:focus-within::before{animation:none;}
+    .sec-title::after{transition:none;}
+  }
 </style>
 
 <!-- ═══════ ENTERPRISE CLIENTS ═══════ -->
@@ -2661,8 +2700,17 @@ catch (e) { await handleError(this, e); }</code></pre>
   <script>
   (function(){
     const f=document.getElementById('contactForm'); if(!f) return;
-    // Web3Forms delivers the submission to kvetrivel919@gmail.com (the address the key is registered to).
-    // Get a free key at https://web3forms.com (enter kvetrivel919@gmail.com) and paste it below.
+    // ── Delivery ──────────────────────────────────────────────────────────
+    // Primary: FormSubmit (https://formsubmit.co) — no account or API key needed.
+    //   The FIRST real submission triggers a one-time activation email to
+    //   kvetrivel919@gmail.com; click the link once and every later message
+    //   lands straight in the inbox. Nothing to configure.
+    // Optional upgrade: paste a Web3Forms access key (https://web3forms.com)
+    //   below to route through Web3Forms instead (skips the activation step).
+    // Fallback: if the network call fails, the visitor's email app opens
+    //   pre-filled so no message is ever lost.
+    const TO_EMAIL='kvetrivel919@gmail.com';
+    const FORMSUBMIT_ENDPOINT='https://formsubmit.co/ajax/'+TO_EMAIL;
     const W3F_KEY='YOUR_WEB3FORMS_ACCESS_KEY';
     const ok=document.getElementById('cformOk');
     const btn=f.querySelector('.cform-send');
@@ -2671,7 +2719,7 @@ catch (e) { await handleError(this, e); }</code></pre>
     function mailtoFallback(name,email,msg){
       const subject=encodeURIComponent('Portfolio enquiry from '+name);
       const body=encodeURIComponent(msg+'\n\n— '+name+' ('+email+')');
-      window.location.href='mailto:kvetrivel919@gmail.com?subject='+subject+'&body='+body;
+      window.location.href='mailto:'+TO_EMAIL+'?subject='+subject+'&body='+body;
     }
     function showOk(text){ ok.textContent=text; ok.classList.add('show'); setTimeout(()=>ok.classList.remove('show'),6000); }
     f.addEventListener('submit',async ev=>{
@@ -2683,20 +2731,31 @@ catch (e) { await handleError(this, e); }</code></pre>
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setErr('email','Enter a valid email.'); bad=true; }
       if(msg.length<10){ setErr('message','A little more detail, please (10+ chars).'); bad=true; }
       if(bad) return;
-      // No key configured yet → open the pre-filled email app so nothing is lost.
-      if(!W3F_KEY || W3F_KEY==='YOUR_WEB3FORMS_ACCESS_KEY'){ mailtoFallback(name,email,msg); showOk('✓ Opening your email app…'); return; }
       btn.disabled=true; btn.innerHTML='Sending…';
+      const haveKey = W3F_KEY && W3F_KEY!=='YOUR_WEB3FORMS_ACCESS_KEY';
       try{
-        const res=await fetch('https://api.web3forms.com/submit',{
-          method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({
-            access_key:W3F_KEY, subject:'Portfolio enquiry from '+name,
-            from_name:name, name:name, email:email, replyto:email, message:msg,
-            to:'kvetrivel919@gmail.com'
-          })
-        });
-        const data=await res.json();
-        if(data.success){ f.reset(); showOk('✓ Message sent — thank you!'); }
+        let res, data;
+        if(haveKey){
+          res=await fetch('https://api.web3forms.com/submit',{
+            method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify({
+              access_key:W3F_KEY, subject:'Portfolio enquiry from '+name,
+              from_name:name, name:name, email:email, replyto:email, message:msg, to:TO_EMAIL
+            })
+          });
+          data=await res.json();
+        } else {
+          // No key → FormSubmit (no signup). First message triggers a one-time activation email.
+          res=await fetch(FORMSUBMIT_ENDPOINT,{
+            method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify({
+              name:name, email:email, message:msg,
+              _subject:'Portfolio enquiry from '+name, _replyto:email, _template:'table'
+            })
+          });
+          data=await res.json();
+        }
+        if(res.ok && (data.success===true || data.success==='true')){ f.reset(); showOk('✓ Message sent — thank you!'); }
         else { mailtoFallback(name,email,msg); showOk('✓ Opening your email app…'); }
       }catch(e){ mailtoFallback(name,email,msg); showOk('✓ Opening your email app…'); }
       finally{ btn.disabled=false; btn.innerHTML=btnHTML; }
