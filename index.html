@@ -1980,6 +1980,69 @@ html[data-skin="aurora"] .aurora-bg{
   </div>
 </div>
 
+<!-- ═══════ ENTERPRISE POLISH LAYER ═══════ -->
+<style id="enterprise-polish">
+  :root{ --ent-shadow:0 20px 48px -26px rgba(3,18,42,.55); --ent-radius:18px; }
+  /* Section eyebrow → premium pill with a live status dot */
+  .sec-eye{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 15px;border:1px solid var(--border2);border-radius:999px;
+    background:color-mix(in srgb, var(--accent) 8%, transparent);
+    color:var(--accent);font-size:10.5px;letter-spacing:.24em;line-height:1;
+  }
+  .sec-eye::before{content:'';width:6px;height:6px;border-radius:50%;flex:none;
+    background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);
+    animation:entPulse 2.6s ease-in-out infinite;}
+  @keyframes entPulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  @media(prefers-reduced-motion:reduce){ .sec-eye::before{animation:none;} }
+  .sec-head{margin-bottom:46px;}
+  .sec-rule{background:linear-gradient(90deg,var(--border2),transparent);height:1px;}
+
+  /* Cards: softer radius, layered shadow, premium hover lift */
+  .proj-card,.cert-card,.contact-card,.proof-card,.trailhead-row,.hud-skills,.skill-row{
+    border-radius:var(--ent-radius);box-shadow:var(--ent-shadow);
+    transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s,background .45s;
+  }
+  .proj-card:hover,.cert-card:hover,.contact-card:hover,.proof-card:hover{
+    box-shadow:0 30px 64px -28px color-mix(in srgb,var(--accent) 42%, rgba(3,18,42,.6));
+    border-color:var(--border2);
+  }
+  /* Metric cells → a cohesive enterprise stat bar */
+  .metrics-strip{border:1px solid var(--border);border-radius:var(--ent-radius);
+    background:var(--panel);backdrop-filter:blur(12px);box-shadow:var(--ent-shadow);overflow:hidden;}
+  .metric-cell{transition:background .35s;}
+
+  /* Buttons + nav: crisper, more considered */
+  .btn-glow{letter-spacing:.2px;box-shadow:0 16px 32px -16px color-mix(in srgb,var(--accent) 78%,transparent);}
+  nav{backdrop-filter:blur(20px) saturate(145%);}
+  .nav-cta{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent);}
+
+  /* Enterprise clients strip */
+  .clients{max-width:1100px;margin:4px auto 0;padding:30px 24px 8px;}
+  .clients-lbl{text-align:center;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+  .clients-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px;}
+  .client-chip{display:inline-flex;flex-direction:column;gap:5px;padding:14px 22px;
+    border:1px solid var(--border);border-radius:14px;background:var(--panel);backdrop-filter:blur(10px);
+    font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--heading);letter-spacing:.3px;
+    box-shadow:var(--ent-shadow);transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s;}
+  .client-chip:hover{transform:translateY(-4px);border-color:var(--border2);
+    box-shadow:0 26px 54px -26px color-mix(in srgb,var(--accent) 40%,rgba(3,18,42,.6));}
+  .client-chip small{font-family:var(--f-mono);font-weight:500;font-size:9.5px;letter-spacing:.12em;
+    color:var(--muted);text-transform:uppercase;}
+  @media(max-width:560px){ .client-chip{flex:1 1 100%;align-items:center;text-align:center;} }
+</style>
+
+<!-- ═══════ ENTERPRISE CLIENTS ═══════ -->
+<section class="clients reveal" aria-label="Enterprise clients delivered for">
+  <div class="clients-lbl">Enterprise delivery · Client engagements at Minuscule Technologies</div>
+  <div class="clients-row">
+    <span class="client-chip">Prologis <small>Solar Energy · Sitetracker</small></span>
+    <span class="client-chip">JCB <small>Dealer Portal · Experience Cloud</small></span>
+    <span class="client-chip">Telcowin <small>Service Cloud · Integration</small></span>
+  </div>
+</section>
+
 <!-- ═══════ SKILLS ═══════════════════════════════ -->
 <section class="sec-wrap" id="skills">
   <div class="sec-head reveal">
