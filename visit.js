@@ -20,11 +20,11 @@
   const css=document.createElement('style');
   css.textContent=`.vn{text-align:center;font:13px/1.6 var(--f-body,system-ui);padding:14px 20px 26px;position:relative;z-index:2;color:var(--muted,#667)}
    .vn button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}
-   .hi{position:fixed;z-index:400;right:20px;bottom:20px;width:min(340px,calc(100vw - 40px));box-sizing:border-box;background:#12101f;color:#f3f0ff;border-radius:18px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);font:15px/1.5 var(--f-body,system-ui);animation:hiIn .5s cubic-bezier(.2,.9,.3,1)}
+   .hi{position:fixed;z-index:400;right:20px;bottom:20px;width:min(340px,calc(100vw - 40px));box-sizing:border-box;background:#fff;color:#0a0a0a;border:4px solid #0a0a0a;padding:20px;box-shadow:8px 8px 0 #0a0a0a;font:15px/1.5 var(--f-body,system-ui);animation:hiIn .5s cubic-bezier(.2,.9,.3,1)}
    @keyframes hiIn{from{transform:translateY(30px);opacity:0}}
-   .hi h2{font:700 20px/1.2 var(--f-display,system-ui);margin:0 36px 6px 0;color:#fff}.hi p{margin:0 0 12px;color:#cfc9ee}
-   .hi label{display:block;font-size:13px;margin-bottom:10px}.hi input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid #57507f;background:#1d1a30;color:#fff;font:inherit;font-size:16px}
-   .hi .go{width:100%;padding:13px;border:0;border-radius:10px;background:#5be4f2;color:#06232b;font:600 15px/1 var(--f-body,system-ui);cursor:pointer}
+   .hi h2{font:700 20px/1.2 var(--f-display,system-ui);margin:0 36px 6px 0;}.hi p{margin:0 0 12px}
+   .hi label{display:block;font-size:13px;margin-bottom:10px}.hi input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;font:inherit;font-size:16px}
+   .hi .go{width:100%;padding:13px;border:3px solid #0a0a0a;background:#ffd60a;color:#0a0a0a;font:600 15px/1 var(--f-body,system-ui);cursor:pointer}
    .hi .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
    @media print{.vn,.hi{display:none!important}}@media(prefers-reduced-motion:reduce){.hi{animation:none}}`;
   document.head.appendChild(css);
